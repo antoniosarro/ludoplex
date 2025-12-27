@@ -1,0 +1,105 @@
+@use "sass:color";
+
+$fg-color: #{"@theme_fg_color"};
+$bg-color: #{"@theme_bg_color"};
+
+$background: #131313;
+$onBackground: #e2e2e2;
+$subtext: #919191;
+$accent: #7c5cff;
+$accentHover: #9d85ff;
+
+window.Bar {
+  background: transparent;
+  color: $fg-color;
+  font-weight: bold;
+
+  > centerbox {
+    background: $bg-color;
+    border-radius: 10px;
+    margin: 8px;
+  }
+
+  button {
+    border-radius: 8px;
+    margin: 2px;
+  }
+}
+
+window.FissureOverlay {
+  background: transparent;
+
+  .spacer {
+    min-height: 50%;
+  }
+
+  .rewards-container {
+    padding: 0 20px;
+  }
+
+  .reward-wrapper {
+  }
+
+  .reward-display {
+    border-radius: 1.159rem;
+    background-color: color.adjust($background, $alpha: -0.4);
+    color: $onBackground;
+    padding: 0.68rem;
+    min-width: 235px;
+  }
+
+  .reward-name {
+    font-family: "Gabarito", "Poppins", "Readex Pro", "Lexend", sans-serif;
+    font-size: 1.4545rem;
+    margin-bottom: 0.408rem;
+  }
+
+  .reward-price {
+    font-family: "Gabarito", "Poppins", "Readex Pro", "Lexend", sans-serif;
+    font-weight: 500;
+    font-size: 1.6363rem;
+    margin-bottom: 0.34rem;
+
+    image {
+      min-width: 24px;
+      min-height: 24px;
+    }
+  }
+
+  .reward-sold {
+    font-family: "Rubik", "Geist", "AR One Sans", "Reddit Sans", "Inter", "Roboto", "Ubuntu", "Noto Sans", sans-serif;
+    font-size: 1.0909rem;
+
+    label:first-child {
+      margin-bottom: 0.068rem;
+    }
+  }
+
+  .subtext {
+    color: $subtext;
+  }
+
+  .close-button {
+    margin-top: 16px;
+    padding: 8px 24px;
+    border-radius: 8px;
+    background-color: color.adjust($background, $alpha: -0.3);
+    color: $onBackground;
+    border: 1px solid color.adjust($onBackground, $alpha: -0.7);
+    transition: all 200ms ease;
+
+    &:hover {
+      background-color: $accent;
+      border-color: $accent;
+    }
+
+    &:active {
+      background-color: $accentHover;
+    }
+
+    image {
+      min-width: 16px;
+      min-height: 16px;
+    }
+  }
+}
